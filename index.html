@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #wrapper {
+        width: 32%;
+        padding: 2px 20px 10px;
+        border-radius: 20px;
+        border: 2px solid black;
+        position: relative;
+    }
+
+    .plus {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+    }
+
+    input {
+        padding: 7px 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        border: 2px solid black;
+    }
+</style>
+
+<body>
+    <div id="wrapper">
+        <h2>JS Create Element Demo</h2>
+        <input type="text" placeholder="Enter a message">
+        <Button class="plus">+ Add Input</Button>
+    </div>
+
+    <script>
+        let wrapper = document.querySelector("#wrapper")
+        let plus = document.querySelector(".plus")
+        let input = document.querySelector("input")
+        var counter = 0
+
+
+
+        plus.addEventListener("click", () => {
+           
+            if (counter >=4) {
+                alert("you have used all the input; 5")
+                
+            }
+            else{
+                let clonenodeInput = input.cloneNode()
+                wrapper.append(clonenodeInput)
+                counter++
+                console.log(counter);
+            }
+        })
+
+    </script>
+</body>
+
+</html>
